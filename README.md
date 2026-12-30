@@ -1,1 +1,1 @@
-# mindforgestudio27.github.io
+# mindforgestudio27.com
