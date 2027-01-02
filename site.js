@@ -155,30 +155,9 @@ else{
 }
 }
 
-/* 4. The river */
+/* 4. The river: the 3D scene is a file of its own, fetched only when the visitor gets near it */
 {
-const hill=(g,s,y,a,f,p,col)=>{g.fillStyle=col;g.beginPath();g.moveTo(0,s.h);for(let x=0;x<=s.w+12;x+=12)g.lineTo(x,y-a*(Math.sin(x*f+p)+.55*Math.sin(x*f*2.3+p*2)+.25*Math.sin(x*f*5.1+p)));g.lineTo(s.w,s.h);g.fill()};
-const bark=[...Array(26)].map((_,i)=>[i/26*TAU+Math.sin(i*7)*.07,Math.sin(i*13.7)*.5+.5,Math.sin(i*5.3)*.5+.5]);
-stage($('river'),(s,dt,t)=>{const g=s.g,{w,h}=s;if(calm)t=4;const hz=h*.56,sy=hz-h*.085-Math.min(w,h)*.05,sx=w*(w>700?.68:.6),sr=Math.min(w,h)*.11;
-  let q=g.createLinearGradient(0,0,0,hz);q.addColorStop(0,'#f3c79a');q.addColorStop(.55,'#f8b27c');q.addColorStop(1,'#ffdca6');g.fillStyle=q;g.fillRect(0,0,w,hz+2);
-  q=g.createRadialGradient(sx,sy,0,sx,sy,sr*5);q.addColorStop(0,'rgba(255,246,214,.95)');q.addColorStop(1,'rgba(255,220,160,0)');g.fillStyle=q;g.fillRect(0,0,w,hz);g.fillStyle='#fff6dc';g.beginPath();g.arc(sx,sy,sr,0,TAU);g.fill();
-  hill(g,s,hz-h*.075,h*.030,.0042,1,'#e39a78');hill(g,s,hz-h*.032,h*.026,.0061,3.4,'#b9695b');hill(g,s,hz-h*.004,h*.014,.0105,.6,'#7c3f42');
-  q=g.createLinearGradient(0,hz,0,h);q.addColorStop(0,'#f2b183');q.addColorStop(.3,'#a4605c');q.addColorStop(1,'#1a1113');g.fillStyle=q;g.fillRect(0,hz,w,h-hz);
-  for(let i=0;i<34;i++){const u=i/34,y=hz+4+u*u*(h-hz),l=(30+u*170)*(.6+.4*Math.sin(i*9.1)),x=sx+Math.sin(i*4.7+t*.35)*(18+u*w*.24);g.globalAlpha=.55*(1-u);g.fillStyle='#ffe9bd';g.beginPath();g.ellipse(x,y,l,1.2+u*2.4,0,0,TAU);g.fill()}
-  g.globalAlpha=1;
-  const L=Math.min(w*.74,760),R=L*.082,cx=w/2+Math.sin(t*.25)*w*.025,cy=hz+(h-hz)*.46+Math.sin(t*.9)*3,spin=t*.55,tilt=Math.sin(t*.5)*.012;
-  g.save();g.translate(cx,cy);g.rotate(tilt-.035);
-  g.fillStyle='rgba(26,12,14,.45)';g.beginPath();g.ellipse(0,R*1.05,L*.54,R*.62,0,0,TAU);g.fill();
-  const x0=-L/2,x1=L/2;g.beginPath();g.moveTo(x0,-R);g.lineTo(x1,-R);g.ellipse(x1,0,R*.42,R,0,-Math.PI/2,Math.PI/2);g.lineTo(x0,R);g.ellipse(x0,0,R*.42,R,0,Math.PI/2,-Math.PI/2);g.closePath();
-  q=g.createLinearGradient(0,-R,0,R);q.addColorStop(0,'#c98a5c');q.addColorStop(.35,'#8a5238');q.addColorStop(1,'#3a1f1c');g.fillStyle=q;g.fill();g.save();g.clip();
-  for(const[a,b,c]of bark){const f=a+spin,z=Math.cos(f);if(z<.05)continue;const y=-Math.sin(f)*-R;g.strokeStyle=`rgba(45,20,18,${.65*z})`;g.lineWidth=1+2.2*z;g.beginPath();const p=x0+b*L*.45,e=p+L*(.18+c*.4);g.moveTo(p,y);g.bezierCurveTo(mix(p,e,.33),y-R*.07,mix(p,e,.66),y+R*.07,e,y);g.stroke()}
-  for(const[u,f0]of[[.24,0],[.62,2.4],[.8,4.4]]){const f=f0+spin,z=Math.cos(f);if(z<.1)continue;const y=Math.sin(f)*R;g.fillStyle='#4a2620';g.beginPath();g.ellipse(x0+u*L,y,R*.26,R*.2*z,0,0,TAU);g.fill();g.strokeStyle='#d9a06f';g.lineWidth=2;g.stroke()}
-  g.restore();
-  g.fillStyle='#e8b98a';g.beginPath();g.ellipse(x0,0,R*.42,R,0,0,TAU);g.fill();g.strokeStyle='#a56a45';g.lineWidth=2;for(let i=1;i<4;i++){g.beginPath();g.ellipse(x0,0,R*.42*i/4,R*i/4,0,0,TAU);g.stroke()}g.beginPath();g.moveTo(x0,0);g.lineTo(x0+Math.sin(spin)*R*.4,-Math.cos(spin)*R*.95);g.stroke();
-  g.restore();
-  for(let i=0;i<5;i++){const u=(t*.16+i/5)%1;g.globalAlpha=.4*(1-u);g.strokeStyle='#ffe2bd';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy+R*1.05,L*(.52+u*.16),R*(.7+u*1.4),0,.12*Math.PI,.88*Math.PI);g.stroke()}
-  g.globalAlpha=1;for(let i=0;i<4;i++){const x=((i*.31+t*.008*(1+i*.3))%1.5-.25)*w,y=hz+(i-1.500)*h*.022;q=g.createRadialGradient(x,0,0,x,0,w*.34);q.addColorStop(0,'rgba(255,240,218,.5)');q.addColorStop(1,'rgba(255,240,218,0)');g.save();g.translate(0,y);g.scale(1,.1);g.fillStyle=q;g.fillRect(x-w*.34,-w*.34,w*.68,w*.68);g.restore()}
-});
+new IntersectionObserver((e,o)=>{if(!e.some(x=>x.isIntersecting))return;o.disconnect();const j=document.createElement('script');j.src='river.js?v=1';document.body.append(j)},{rootMargin:'900px'}).observe($('next'));
 /* running water, made in the browser, only when asked for */
 let ac,vol;const b=$('listen');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(!A){b.textContent='Sound is not available here';return}ac=new A();const n=ac.sampleRate*6,buf=ac.createBuffer(2,n,ac.sampleRate);for(let c=0;c<2;c++){const d=buf.getChannelData(c);let l=0;for(let i=0;i<n;i++){l=.985*l+.015*(Math.random()*2-1);d[i]=l*5}for(let i=0;i<3000;i++)d[i]=mix(d[n-3000+i],d[i],i/3000)}const src=ac.createBufferSource();src.buffer=buf;src.loop=true;const f=ac.createBiquadFilter();f.type='bandpass';f.frequency.value=620;f.Q.value=.5;const lfo=ac.createOscillator(),lg=ac.createGain();lfo.frequency.value=.17;lg.gain.value=240;lfo.connect(lg).connect(f.frequency);vol=ac.createGain();vol.gain.value=0;src.connect(f).connect(vol).connect(ac.destination);src.start();lfo.start()}ac.resume();vol.gain.setTargetAtTime(on?.5:0,ac.currentTime,.5);b.setAttribute('aria-pressed',on);b.textContent=on?'Quiet the water':'Listen to the water'});
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});

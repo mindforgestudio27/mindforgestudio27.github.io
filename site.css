@@ -63,10 +63,10 @@ h1 span span{white-space:nowrap}h1 i{font-style:normal;display:inline-block;-web
 .strip li{display:grid;justify-items:center;align-content:start;gap:4px;width:208px;margin-left:14px;padding:26px 14px 22px;border-radius:18px;background:#141d4c;text-align:center}
 .strip svg{margin-bottom:12px}.strip b{font:600 1.02rem/1.3 Unbounded,sans-serif}.strip span{color:#cdd3f2;line-height:1.4}
 
-.next{position:relative;min-height:min(100svh,900px);display:grid;align-items:start;isolation:isolate;background:#e9a878;color:#2a1512;overflow:hidden}
-#river{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.next{position:relative;min-height:clamp(720px,100svh,900px);display:grid;align-items:start;isolation:isolate;background:#a9d8dc url(river-wide.webp) 50% 100%/cover;color:#0d2b33;overflow:hidden}
+#river{position:absolute;inset:0;width:100%;height:100%;z-index:-1;opacity:0;transition:opacity .6s;touch-action:manipulation}#river.ready{opacity:1}
 .next .wrap{display:grid;gap:14px;padding-block:clamp(72px,12vh,130px)}
-.next p{font-size:1.1rem;max-width:36ch}.next .ghost{background:rgb(255 243 228/.55);color:#2a1512;border-color:#2a1512}.next .ghost:hover{background:#fff3e4}
+.next p{font-size:1.1rem;max-width:36ch}.next .tag{color:#0b5560;font-weight:700}.next .wrap>*{position:relative}.next .ghost{background:rgb(255 255 255/.6);color:#0d2b33;border-color:#0d2b33}.next .ghost:hover{background:#fff}
 
 .studio{background:linear-gradient(#1a1113,var(--coal));padding-block:clamp(72px,11vw,160px)}
 .studio .wrap{display:grid;gap:clamp(28px,4vw,64px)}.story{display:grid;gap:1.1em;font-size:clamp(1.05rem,1rem + .3vw,1.2rem);color:#e3d8d3}
@@ -93,3 +93,5 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;pa
 /* no grey or blue flash over a whole scene when it is tapped */
 canvas,.strip{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #forge{outline:none}
+@media(max-width:480px){.next{min-height:clamp(780px,100svh,900px)}.next .wrap{padding-top:64px}}
+@media(max-aspect-ratio:4/5){.next{background-image:url(river-tall.webp)}}
